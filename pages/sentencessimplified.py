@@ -9,6 +9,7 @@ with st.sidebar:
     st.page_link("pages/vocabulary.py", label="Vocabulary", icon="🈶")
     st.page_link("pages/sentences.py", label="Sentences", icon="📝")
     st.page_link("pages/structres.py", label="Structures", icon="🧩")
+    st.page_link("Home.py", label="Language Switch", icon="🈚")
 
 st.title("Fill in the blank ✏️")
 
