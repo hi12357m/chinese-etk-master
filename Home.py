@@ -29,14 +29,14 @@ div[data-testid="stButton"] button p {
     font-weight: 700 !important;
 }
 
-/* Simplified button */
-div.st-key-simplified button {
-    background-color: #4287f5 !important;
+/* Vocabulary button */
+div.st-key-vocab button {
+    background-color: #2E8B57 !important;
     color: white !important;
-    border-color: #4287f5 !important;
+    border-color: #2E8B57 !important;
 }
 
-div.st-key-simplified button p {
+div.st-key-vocab button p {
     color: white !important;
 }
 
@@ -47,45 +47,79 @@ div[data-testid="stButton"] button:hover {
     color: #0891B2;
 }
 
-/* Simplified hover effect */
-div.st-key-simplified button:hover {
-    background-color: #2273f5 !important;
+/* Vocabulary hover effect */
+div.st-key-vocab button:hover {
+    background-color: #246B45 !important;
     color: white !important;
-    border-color: #2273f5 !important;
+    border-color: #246B45 !important;
 }
 
-div.st-key-simplified button:hover p {
-    color: white !important;
-}
-
-/* Traditional button */
-div.st-key-traditional button {
-    background-color: #2E8B57 !important;
-    color: white !important;
-    border-color: #2E8B57 !important;
-}
-
-div.st-key-traditional button p {
+div.st-key-vocab button:hover p {
     color: white !important;
 }
 
-
-/* Traditional hover effect */
-div.st-key-traditional button:hover {
-    background-color: #31c43d !important;
+/* Sentence button */
+div.st-key-sentences button {
+    background-color: #57b4fa !important;
     color: white !important;
-    border-color: #31c43d !important;
+    border-color: #57b4fa !important;
 }
 
-div.st-key-traditional button:hover p {
+div.st-key-sentences button p {
     color: white !important;
 }
 
 
+/* Sentence hover effect */
+div.st-key-sentences button:hover {
+    background-color: #1e9bfa !important;
+    color: white !important;
+    border-color: #1e9bfa !important;
+}
+
+div.st-key-sentences button:hover p {
+    color: white !important;
+}
+
+/* structures button */
+div.st-key-structures button {
+    background-color: #ff8000 !important;
+    color: white !important;
+    border-color: #ff8000 !important;
+}
+
+div.st-key-structures button p {
+    color: white !important;
+}
+
+
+/* structures hover effect */
+div.st-key-structures button:hover {
+    background-color: #c96704 !important;
+    color: white !important;
+    border-color: #c96704 !important;
+}
+
+div.st-key-structures button:hover p {
+    color: white !important;
+}
+</style>
 
 
 
 """, unsafe_allow_html=True)
+
+with st.sidebar:
+    st.markdown("""
+    <h2 style="text-align:center;">
+         Menu
+    </h2>
+    """, unsafe_allow_html=True)
+
+    st.page_link("Home.py", label="Home", icon="🏠")
+    st.page_link("pages/vocabulary.py", label="Vocabulary", icon="🈶")
+    st.page_link("pages/sentences.py", label="Sentences", icon="📝")
+    st.page_link("pages/structres.py", label="Structures", icon="🧩")
 
 
 st.markdown("""
@@ -99,14 +133,20 @@ st.write("")
 
 # Learning activities
 with st.container(border=True):
-    st.subheader("Choose an option")
+    st.subheader("Choose a learning activity")
 
     col1, col2 = st.columns(2, gap="medium")
 
     with col1:
-        if st.button("Simplified", key="simplified", width="stretch"):
-            st.switch_page("pages/HomeSimplified.py")
+        if st.button("📚 Vocabulary", key="vocab", width="stretch"):
+            st.switch_page("pages/vocabulary.py")
 
     with col2:
-        if st.button("Traditional", key="traditional", width="stretch", use_container_width=True):
-            st.switch_page("pages/HomeTraditional.py")
+        if st.button("📝 Sentence", key="sentences", width="stretch", use_container_width=True):
+            st.switch_page("pages/sentences.py")
+
+    col3, col4 = st.columns(2, gap="medium")
+
+    with col3:
+        if st.button("🧩 Structures", key="structures", width="stretch"):
+            st.switch_page("pages/structres.py")
